@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ action }} Employee</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2>{{ action }} Employee</h2>
+
+    <form method="post">
+        {% if action == "Add" %}
+        <input type="text" name="username" placeholder="Username" required>
+        <input type="password" name="password" placeholder="Password" required>
+        {% endif %}
+
+        <input type="text" name="name" placeholder="Name" value="{{ emp[2] if emp }}" required>
+        <input type="email" name="email" placeholder="Email" value="{{ emp[3] if emp }}" required>
+        <input type="text" name="department" placeholder="Department" value="{{ emp[4] if emp }}" required>
+        <input type="number" name="salary" placeholder="Salary" value="{{ emp[5] if emp }}" required>
+
+        <button type="submit">{{ action }}</button>
+    </form>
+</div>
+
+</body>
+</html>

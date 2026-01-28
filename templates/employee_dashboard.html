@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2>My Profile</h2>
+    <p><b>Name:</b> {{ emp[2] }}</p>
+    <p><b>Email:</b> {{ emp[3] }}</p>
+    <p><b>Department:</b> {{ emp[4] }}</p>
+    <p><b>Salary:</b> {{ emp[5] }}</p>
+
+    <div class="logout">
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+</body>
+</html>

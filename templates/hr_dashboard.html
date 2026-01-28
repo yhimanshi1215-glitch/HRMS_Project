@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HR Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h2>HR Dashboard - Employee List</h2>
+<a href="/add_employee">
+    <button>Add Employee</button>
+</a>
+
+
+<table>
+<tr>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Department</th>
+    <th>Salary</th>
+    <th>Action</th>
+
+</tr>
+
+{% for emp in employees %}
+<tr>
+    <td>{{ emp[2] }}</td>
+    <td>{{ emp[3] }}</td>
+    <td>{{ emp[4] }}</td>
+    <td>{{ emp[5] }}</td>
+    <tr>
+    <td>{{ emp[2] }}</td>
+    <td>{{ emp[3] }}</td>
+    <td>{{ emp[4] }}</td>
+    <td>{{ emp[5] }}</td>
+    <td>
+        <a href="/edit_employee/{{ emp[0] }}">Edit</a> |
+        <a href="/delete_employee/{{ emp[0] }}" onclick="return confirm('Are you sure?')">Delete</a>
+    </td>
+</tr>
+
+</tr>
+{% endfor %}
+</table>
+
+<div class="logout">
+    <a href="/logout">Logout</a>
+</div>
+
+</body>
+</html>
